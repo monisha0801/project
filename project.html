@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Love Guide Pro</title>
+
+<style>
+body{
+font-family:'Segoe UI',sans-serif;
+margin:0;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+}
+
+header{
+background:#ff4d6d;
+color:white;
+padding:15px;
+text-align:center;
+font-size:20px;
+}
+
+.container{
+max-width:400px;
+margin:30px auto;
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+.page{display:none;}
+.active{display:block;}
+
+h2{color:#ff4d6d}
+
+button{
+width:100%;
+padding:12px;
+margin-top:12px;
+background:#ff4d6d;
+color:white;
+border:none;
+border-radius:25px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.back{
+background:#ccc;
+color:black;
+}
+
+select{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:10px;
+border:1px solid #ddd;
+}
+
+.card{
+border-radius:12px;
+margin:12px 0;
+padding:15px;
+cursor:pointer;
+background:#ffe4e6;
+transition:0.3s;
+font-weight:bold;
+}
+
+.card:hover{
+transform:scale(1.05);
+background:#ffccd5;
+}
+
+.result-box{
+background:#fff0f3;
+padding:15px;
+border-radius:12px;
+margin-top:15px;
+}
+
+.desc{
+font-size:14px;
+color:#444;
+line-height:1.5;
+padding:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>💞 Love Guide Pro – Smart Relationship Assistant</header>
+
+<div class="container">
+
+<!-- PAGE 1 -->
+<div class="page active" id="s1">
+<h2>Welcome 💗</h2>
+
+<p class="desc">
+💞 A smart app that gives relationship advice, daily tasks, and love score based on your situation.
+</p>
+
+<button onclick="go(2)">Start</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="s2">
+<button class="back" onclick="go(1)">⬅ Back</button>
+
+<h2>Your Type 🧠</h2>
+
+<select id="type">
+<option>Romantic 💕</option>
+<option>Busy ⏰</option>
+<option>Overthinker 😔</option>
+<option>Fun Lover 😄</option>
+</select>
+
+<button onclick="go(3)">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="s3">
+<button class="back" onclick="go(2)">⬅ Back</button>
+
+<h2>Select Problem 💬</h2>
+
+<div class="card" onclick="setProblem('Time')">⏰ Time Issue</div>
+<div class="card" onclick="setProblem('Communication')">💬 Communication Issue</div>
+<div class="card" onclick="setProblem('Overthinking')">😔 Overthinking</div>
+<div class="card" onclick="setProblem('Trust')">🤝 Trust Issue</div>
+
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="s4">
+<button class="back" onclick="go(3)">⬅ Back</button>
+
+<h2>💡 Solution</h2>
+
+<div class="result-box" id="solution"></div>
+
+<p class="desc">Based on your selection, here is a helpful suggestion.</p>
+
+<button onclick="showTask()">❤️ Get Task</button>
+<button onclick="showTask()">🔁 Try Another Task</button>
+
+<div class="result-box" id="task"></div>
+
+<button onclick="loveScore()">💖 Check Love Score</button>
+<button onclick="restart()">🔄 Restart</button>
+
+<div class="result-box" id="score"></div>
+
+</div>
+
+</div>
+
+<script>
+
+let problem="";
+
+function go(s){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('s'+s).classList.add('active');
+}
+
+function setProblem(p){
+problem=p;
+go(4);
+showSolution();
+}
+
+function showSolution(){
+let type=document.getElementById("type").value;
+let s=document.getElementById("solution");
+
+if(type.includes("Busy") && problem=="Time"){
+s.innerHTML="⏰ Try to spend small but meaningful time daily.";
+}
+else if(type.includes("Romantic")){
+s.innerHTML="💞 Express your love frequently and make your partner feel special.";
+}
+else if(type.includes("Overthinker")){
+s.innerHTML="😌 Stay calm, avoid assumptions, and trust your partner.";
+}
+else{
+s.innerHTML="😄 Keep things fun, light, and positive in your relationship.";
+}
+}
+
+function showTask(){
+
+let tasks=[];
+
+if(problem=="Time"){
+tasks=[
+"⏳ Fix a 10-minute daily call",
+"📱 Send a good morning message",
+"📸 Share a selfie",
+"🎵 Share your favorite song",
+"📆 Plan a small meetup",
+"🎧 Send a voice note"
+];
+}
+else if(problem=="Communication"){
+tasks=[
+"📞 Talk honestly for 5 minutes",
+"💌 Share your feelings via message",
+"🤝 Say sorry if needed",
+"🎤 Have a calm discussion",
+"📝 Write and share your thoughts",
+"🎙️ Send a voice note"
+];
+}
+else if(problem=="Overthinking"){
+tasks=[
+"🧠 Avoid negative thoughts today",
+"💬 Ask directly instead of assuming",
+"✍️ Write down your feelings",
+"😌 Take a short break",
+"🎧 Listen to calming music",
+"🌿 Go for a walk"
+];
+}
+else{
+tasks=[
+"❤️ Share your feelings openly",
+"📵 Avoid checking your partner’s phone",
+"🗣️ Do not bring up past issues",
+"💖 Give a genuine compliment",
+"🔐 Give personal space",
+"💬 Clear doubts directly"
+];
+}
+
+let t=tasks[Math.floor(Math.random()*tasks.length)];
+document.getElementById("task").innerHTML="❤️ Task:<br>"+t;
+}
+
+function loveScore(){
+let score=Math.floor(Math.random()*41)+60;
+
+let msg="";
+if(score>90) msg="🔥 Perfect Match 💞";
+else if(score>75) msg="💖 Strong Bond";
+else msg="💛 Needs Care";
+
+document.getElementById("score").innerHTML=
+"💖 Love Score: "+score+"%<br>"+msg;
+}
+
+function restart(){
+go(1);
+document.getElementById("solution").innerHTML="";
+document.getElementById("task").innerHTML="";
+document.getElementById("score").innerHTML="";
+}
+
+</script>
+
+</body>
+</html>
